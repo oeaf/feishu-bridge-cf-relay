@@ -1,0 +1,21 @@
+[Unit]
+# Server-side sandbox liveness probe for ONE bridge: reads the sandbox
+# heartbeat from the relay Worker and alerts the owner via the bridge's
+# own outbox when it goes stale. Hook-independent fallback for the
+# sandbox watchdog. Replace every <SLUG> and install as
+# /etc/systemd/system/feishu-sandbox-probe-<SLUG>.service
+# Probe config: /etc/feishu-bridge/<SLUG>/probe.json (see probe.example.json)
+Description=Feishu bridge sandbox liveness probe (<SLUG>)
+After=network-online.target feishu-bridge-<SLUG>.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=feishu-bridge
+Group=feishu-bridge
+ExecStart=/opt/feishu-bridge/.venv/bin/python -u /opt/feishu-bridge/ops/sandbox-probe.py --config /etc/feishu-bridge/<SLUG>/relay.json --probe-config /etc/feishu-bridge/<SLUG>/probe.json
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

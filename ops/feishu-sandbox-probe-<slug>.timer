@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Feishu bridge sandbox probe every 2 minutes (<SLUG>)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+Persistent=false
+
+[Install]
+WantedBy=timers.target
