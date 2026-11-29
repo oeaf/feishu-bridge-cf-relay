@@ -1,0 +1,10 @@
+# Template: replace <BRIDGE_HOME> and <SLUG> with this bridge's values before installing.
+[Unit]
+Description=Feishu bridge relay sync guard, sandbox side (<SLUG>)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=<BRIDGE_HOME>/agent/systemd-guard.sh
+StandardOutput=journal
+StandardError=journal

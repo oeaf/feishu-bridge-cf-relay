@@ -1,0 +1,17 @@
+# Template: replace <BRIDGE_HOME> and <SLUG> with this bridge's values before installing.
+[Unit]
+Description=Feishu bridge relay sync, sandbox side (<SLUG>)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 <BRIDGE_HOME>/relay/relay-sync.py --mode sandbox --config <BRIDGE_HOME>/relay.json --interval 30
+EnvironmentFile=<BRIDGE_HOME>/state/proxy.env
+Restart=always
+RestartSec=5
+StandardOutput=append:<BRIDGE_HOME>/logs/relay-sync-sandbox.log
+StandardError=append:<BRIDGE_HOME>/logs/relay-sync-sandbox.log
+
+[Install]
+WantedBy=multi-user.target
